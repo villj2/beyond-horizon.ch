@@ -1,0 +1,49 @@
+Title: Ringkobingfjord
+
+----
+
+Textcolor: 
+
+----
+
+Picsonly: 1
+
+----
+
+Hidetitle: 0
+
+----
+
+Date: 2023-07-09
+
+----
+
+Text: 
+
+----
+
+Imagejumbotron: 
+
+----
+
+Imageteaser: test_teaser.jpg
+
+----
+
+Imagemap: 
+
+----
+
+Googlemapsimage: 
+
+----
+
+Googlemapstwolines: 0
+
+----
+
+Lat: 
+
+----
+
+Lng: 
