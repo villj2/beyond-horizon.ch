@@ -1,38 +1,26 @@
 <footer>
       <div class="container-fluid">
         <div class="row">
-          <div class="col-sm-4 content-left">
+          <div class="col-md-4 content-left">
             <p class="text-muted">© <?php echo date("Y"); ?> - Beyond-Horizon</p>
           </div>
-          <!-- <div class="col-sm-4 content-center">
+          <!-- <div class="col-md-4 content-center">
             <p class="text-muted">
               
               <span class="fb-like socialbutton" data-href="http://beyond-horizon.ch" data-layout="button" data-action="like" data-show-faces="false" data-share="false"></span>
             </p>
           </div> -->
-          <div class="col-sm-8 content-right">
+          <div class="col-md-8 content-right">
           </div>
         </div>
       </div>
     </footer>
 
-    <a href="#" class="scrollToTop"></a>
+    <a href="#" class="scrollToTop" aria-label="Nach oben"></a>
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script> -->
-    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
-    <script>window.jQuery || document.write('<script src="/Frontend/dist/js/jquery.min.js"><\/script>')</script>
-    <script src="/Frontend/dist/js/bootstrap.min.js"></script>
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <script src="/Frontend/dist/js/ie10-viewport-bug-workaround.js"></script>
-    <script src="/Frontend/dist/js/imageMapResizer.min.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyArrmeuN9cA75Muj7MM1JOXaDurFM4aKrM"></script>
-    <script src="/Frontend/dist/js/masonry.pkgd.min.js"></script>
-    <script src="/Frontend/dist/js/imagesloaded.pkgd.min.js"></script>
-    <script src="/Frontend/dist/js/jquery.fancybox.min.js"></script>
-    <script src="/Frontend/dist/js/infobubble.js"></script>
-    <script src="/Frontend/dist/js/site.js"></script> <!-- /Frontend/dist/js/site.min.js -->
+    <script src="/Frontend/dist/js/site.js?v=<?= filemtime(__DIR__ . '/../../Frontend/dist/js/site.js') ?>"></script>
+    <?php if ($page->template() === "map"): ?>
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyArrmeuN9cA75Muj7MM1JOXaDurFM4aKrM&amp;loading=async&amp;callback=initMap"></script>
+    <?php endif ?>
   </body>
 </html>

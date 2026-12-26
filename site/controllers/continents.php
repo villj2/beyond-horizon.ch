@@ -7,17 +7,8 @@ return function($site, $pages, $page) {
 	// Get all CMS continent entries
 	$continents = page('posts')->children()->visible()->sortBy('sort', 'desc');
 
-	// Get query string continents
-	$qsContinents = array();
-	if(isset($_GET["continents"])) {
-		$qsContinents = explode(',', $_GET["continents"]);
-	}
-	
-	// Get query string countries
-	$qsCountries = array();
-	if(isset($_GET["countries"])) {
-		$qsCountries = explode(',', $_GET["countries"]);
-	}
+	$qsContinents = mapFilterCodes($_GET['continents'] ?? null);
+	$qsCountries = mapFilterCodes($_GET['countries'] ?? null);
 
 	$countries = array();
 	$continentDict = array();
@@ -77,14 +68,14 @@ return function($site, $pages, $page) {
 					{
 						$continentTitleWritten = true;
 						$galleryEntriesHtml .= '<div class="row">
-													<div class="col-md-12">
+													<div class="col-12">
 														<h1>' . $continent->titlefrontend() . '</h1>
 													</div>
 												</div>';
 					}
 
 					$galleryEntriesHtml .= '<div class="row">
-												<div class="col-md-12">
+												<div class="col-12">
 													<h2>' . $country->title() . '</h2>
 												</div>
 											</div>';
@@ -93,7 +84,7 @@ return function($site, $pages, $page) {
 
 					foreach($posts as $post)
 					{
-						$galleryEntriesHtml .= '<div class="col-lg-4 col-md-4 col-sm-4 col-xs-6 col-xxs-12">
+						$galleryEntriesHtml .= '<div class="col-md-4 col-12 col-sm-6">
 									          		<div class="teaser-image-container">
 														<p class="posts-entry">
 												      		<img src="' . $post->contentURL() . '/' . $post->imageteaser() . '" class="teaser-image" alt="' . $post->title() . '" title="' . $post->title() . '">

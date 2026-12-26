@@ -7,17 +7,8 @@ return function($site, $pages, $page) {
 	// Get all CMS continent entries
 	$continents = page('posts')->children()->sortBy('sort', 'desc');
 
-	// Get query string continents
-	$qsContinents = array();
-	if(isset($_GET["continents"])) {
-		$qsContinents = explode(',', $_GET["continents"]);
-	}
-	
-	// Get query string countries
-	$qsCountries = array();
-	if(isset($_GET["countries"])) {
-		$qsCountries = explode(',', $_GET["countries"]);
-	}
+	$qsContinents = mapFilterCodes($_GET['continents'] ?? null);
+	$qsCountries = mapFilterCodes($_GET['countries'] ?? null);
 
 	$countries = array();
 	$continentDict = array();
@@ -58,7 +49,7 @@ return function($site, $pages, $page) {
 					if(!$continentTitleWritten)
 					{
 						$continentTitleWritten = true;
-						$galleryEntriesHtml .= '<div class="row"><div class="col-md-12"><h1>' . $continent->titlefrontend() . '</h1>';
+						$galleryEntriesHtml .= '<div class="row"><div class="col-12"><h1>' . $continent->titlefrontend() . '</h1>';
 					}
 
 					foreach($country->children()->visible()->sortBy('sort', 'desc') as $post)
@@ -81,28 +72,7 @@ return function($site, $pages, $page) {
 
 						$gallery = $post->children()->filterBy('intendedTemplate', 'postgallery');
 
-						foreach($gallery->images()->sortBy('sort', 'asc') as $image)
-						{
-                            if(!strpos($image->filename(), 'preview'))
-                            {
-                            	$imgUrl = $image->url();
-                            	$imgUrlPreview = str_replace(".jpg", "_preview.jpg", $imgUrl);
-                            	$gridClass = "grid-item";
-
-                            	// Check if pano image
-                            	if(strpos($image->filename(), "pano") !== false)
-                            	{
-									$gridClass = "grid-item grid-item--pano";
-                            	}
-
-								$galleryEntriesHtml .= '
-									<div class="' . $gridClass . '">
-					                  <a href="' . $imgUrl . '" data-fancybox="images" data-caption="' . $image->description() . '">
-					                  	<img src="' . $imgUrlPreview . '" alt="" />
-					                  </a>
-					                </div>';
-                            }
-						}
+						$galleryEntriesHtml .= snippet('gallery-images', ['gallery' => $gallery, 'panoramas' => true], true);
 
 						// Close grid div
 						$galleryEntriesHtml .= "</div>";

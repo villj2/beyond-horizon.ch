@@ -13,6 +13,12 @@
 
 	};
 	
+	// Filter codes are reused in continent and country links.
+	function mapFilterCodes($value) {
+		if (!is_string($value)) return [];
+		return array_values(preg_grep('/^[a-z0-9-]+$/D', explode(',', $value)));
+	}
+
 	function createContinentURL($currentContinentUID, $qsContinents, $qsCountries) {
 
 		$url = "";

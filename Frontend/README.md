@@ -9,26 +9,34 @@ npm run build
 npm test
 ```
 
+`npm ci` installs the locked dependencies. Run `npm run build` to regenerate assets.
 For development, run `npm run watch` after installation. It builds once,
-then rebuilds on changes under `less/`, `static/` and `fonts/`. Refresh the
+then rebuilds on changes under `scss/` and `static/`. Refresh the
 page in your browser to see changes. Stop the watcher with Ctrl+C.
 
 ## Where to edit
 
 | Source | Output or use |
 | --- | --- |
-| `less/bootstrap.less` and its imports | Main stylesheet loaded by Kirby |
-| `less/theme.less` | Bootstrap theme |
-| `static/js/site.js` | Site JavaScript copied to `dist/js/site.js` |
-| `static/js/`, `static/css/`, `static/images/` | Prebuilt scripts, styles and images copied unchanged |
-| `fonts/glyphicons-*` | Copied to `dist/fonts/` |
+| `scss/bootstrap.scss` and its imports | Main stylesheet loaded by Kirby |
+| `scss/_variables.scss` | Site colors including `$body-bg` and breakpoints |
+| `static/js/site.js` | esbuild entry point for `dist/js/site.js` |
+| `static/js/map.js` | Google Maps callback and marker popups |
 | `fonts/` and `img/` | Custom fonts and images also served directly from these directories |
 
-The Less entry points produce readable CSS, minified CSS and source maps
-in `dist/css/`. Kirby loads `bootstrap.css` and `site.js`. JavaScript is
-copied as-is. The legacy `site.min.js` file is independent of `site.js`.
-The original Bootstrap JS modules in `js/` are retained for the legacy
-CommonJS entry point. Editing them does not rebuild the browser bundle.
+Sass compiles Bootstrap 5 and site styles into readable CSS, minified CSS and source maps
+in `dist/css/`. The JavaScript bundle includes Bootstrap 5 Collapse and
+Carousel, Masonry, imagesLoaded and PhotoSwipe. The public site no longer
+uses jQuery. The PHP map template loads the Google Maps API only on that
+page. Kirby Panel maintains its own separate assets.
+
+## Browser checks
+
+With Laragon running, run `npm run test:browser`. The suite uses installed
+Edge and `http://beyond-horizon.local` by default. Override `SITE_URL` or
+`BROWSER_CHANNEL` for another local setup. External requests are blocked.
+Tests click the continent links on Posts and Gallery.
+The separate Google Maps test uses a simulated Google Maps API to check marker interactions.
 
 ## Deployment
 
@@ -41,5 +49,5 @@ Keep the existing URL paths on the server. Deploy `Frontend/dist/`,
 `Frontend/img/` and `Frontend/fonts/` with the PHP site. The host does
 not need Node.js, Grunt or `node_modules/`.
 
-Bootstrap 3.3.6 and jQuery 2.2.4 are still in use. The npm audit covers
-the build tools only. Review browser libraries separately.
+Deploy the updated PHP templates and snippets alongside the bundle.
+The old HTML mockups under `_templates/` are archival and outside the build.

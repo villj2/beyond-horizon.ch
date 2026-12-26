@@ -54,7 +54,7 @@ register_shutdown_function(function () use ($route, $panelLogin, &$diagnostics) 
     $expected = $route === '/missing-page' ? 404 : 200;
     $marker = match (true) {
         $panelLogin => 'type="password"',
-        str_starts_with($route, '/gallery?') => 'data-fancybox',
+        str_starts_with($route, '/gallery?') => 'data-pswp-width',
         str_starts_with($route, '/posts/') => 'blog-entry',
         default => 'Beyond Horizon',
     };

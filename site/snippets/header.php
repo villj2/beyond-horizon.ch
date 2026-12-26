@@ -30,25 +30,8 @@
 
     <title><?php echo $site->title()->html() ?> | Reise jenseits des Horizonts | <?php echo $page->title()->html() ?></title>
     
-    <link href="/Frontend/dist/css/unite-gallery.min.css" rel="stylesheet">
-    <!-- Bootstrap core CSS -->
-    <!-- <link href="/Frontend/dist/css/bootstrap.min.css" rel="stylesheet"> -->
-    <link href="/Frontend/dist/css/bootstrap.css" rel="stylesheet">
-
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <link href="/Frontend/dist/css/ie10-viewport-bug-workaround.css" rel="stylesheet">
-
-    <!-- Just for debugging purposes. Don't actually copy these 2 lines! -->
-    <!--[if lt IE 9]><script src="../../assets/js/ie8-responsive-file-warning.js"></script><![endif]-->
-    <script src="/Frontend/dist/js/ie-emulation-modes-warning.js"></script>
-
-    <link rel="stylesheet" type="text/css" href="/Frontend/dist/css/jquery.fancybox.min.css">
-
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+    <link href="/Frontend/dist/css/bootstrap.css?v=<?= filemtime(__DIR__ . '/../../Frontend/dist/css/bootstrap.css') ?>" rel="stylesheet">
+    <link href="/Frontend/dist/css/photoswipe.css" rel="stylesheet">
 
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -87,7 +70,7 @@
 
   </head>
 
-  <body ontouchstart="">
+  <body<?= $page->template() === 'map' ? ' class="map-page"' : '' ?> ontouchstart="">
 
     <!-- Google Tag Manager (noscript) -->
     <!--
@@ -96,27 +79,22 @@
     -->
     <!-- End Google Tag Manager (noscript) -->
 
-    <nav class="navbar navbar-inverse navbar-fixed-top">
+    <nav class="navbar navbar-expand-md fixed-top" data-bs-theme="dark">
       <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="/">
-            <img src="/Frontend/img/logo.png" alt="Beyond Horizon Travelblog Logo" title="Beyond Horizon Travelblog Logo" />
-          </a>
-        </div>
+        <a class="navbar-brand" href="/">
+          <img src="/Frontend/img/logo.png" alt="Beyond Horizon Travelblog Logo" title="Beyond Horizon Travelblog Logo" />
+        </a>
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#navbar" aria-expanded="false" aria-controls="navbar" aria-label="Menü">
+          <span class="navbar-toggler-icon"></span>
+        </button>
         <div id="navbar" class="navbar-collapse collapse">
-          <ul class="nav navbar-nav navbar-right">
-            <?php foreach($pages->visible() as $p): ?>
-              <li <?php e($p->isOpen(), ' class="active"') ?> >
-                <a href="<?php echo $p->url() ?>" title="<?php echo $p->titlemenu() ?>"><?php echo $p->titlemenu() == "" ? $p->title()->html() : $p->titlemenu() ?></a>
+          <ul class="navbar-nav ms-auto">
+            <?php foreach ($pages->visible() as $p): ?>
+              <li class="nav-item">
+                <a class="nav-link<?= $p->isOpen() ? ' active' : '' ?>" <?= $p->isOpen() ? 'aria-current="page"' : '' ?> href="<?= $p->url() ?>"><?= $p->titlemenu() == '' ? $p->title()->html() : $p->titlemenu()->html() ?></a>
               </li>
             <?php endforeach ?>
           </ul>
-        </div><!--/.nav-collapse -->
+        </div>
       </div>
     </nav>

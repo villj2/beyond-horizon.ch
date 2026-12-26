@@ -3,12 +3,12 @@
 	<div class="container container-teaser no-jumbotron about">
 
       <div class="row">
-        <div class="col-md-4 center-max-md">
+        <div class="col-lg-4 center-max-md">
 
         	<?php echo $page->faces()->kirbytext() ?>
 
         </div>
-        <div class="col-md-5 text"><!-- center-max-md -->
+        <div class="col-lg-5 text"><!-- center-max-md -->
 
   			<?php 
 
@@ -28,7 +28,7 @@
          
 
         </div>
-        <div class="col-md-3 quote">
+        <div class="col-lg-3 quote">
 
          <div class="quote-text">
           <img class="quote-start" src="/Frontend/img/about/quote_start.png" />
@@ -41,9 +41,9 @@
       </div>
 
       <div class="row">
-        <div class="col-md-12">
+        <div class="col-12">
           <div class="btn-contact">
-            <a type="button" class="btn btn-secondary btn-more" href="mailto:contact@beyond-horizon.ch?subject=Kontaktanfrage">Kontaktiere uns</a>
+            <a type="button" class="btn btn-more" href="mailto:contact@beyond-horizon.ch?subject=Kontaktanfrage">Kontaktiere uns</a>
           </div>
         </div>
       </div>

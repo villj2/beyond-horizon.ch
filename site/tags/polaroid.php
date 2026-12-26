@@ -28,7 +28,7 @@ kirbytext::$tags['polaroid'] = array(
 	      break;
 	}
 
-    return '<div class="col-sm-4">
+    return '<div class="col-md-4">
               <div class="polaroid-container">
                 <div class="polaroid-background-container">
                   <img class="polaroid-background" src="' . $bgimage . '" />

@@ -12,13 +12,13 @@ kirbytext::$tags['twocolumnpics'] = array(
     $file1      = $tag->file($url1);
     $url1       = $file1 ? $file1->url() : url($url1);
     $ratio1     = $file1 ? round($file1->ratio(), 4) : 1;
-    $classes1   = $layout == 'left' ? 'col-sm-4' : 'col-sm-8';
+    $classes1   = $layout == 'left' ? 'col-md-4' : 'col-md-8';
 
     $url2       = $tag->attr('pic2');
     $file2      = $tag->file($url2);
     $url2       = $file2 ? $file2->url() : url($url2);
     $ratio2     = $file2 ? round($file2->ratio(), 4) : 1;
-    $classes2   = $layout == 'left' ? 'col-sm-8' : 'col-sm-4';
+    $classes2   = $layout == 'left' ? 'col-md-8' : 'col-md-4';
 
     return 
     '<div class="row styleelement-twocolumnpics">' .

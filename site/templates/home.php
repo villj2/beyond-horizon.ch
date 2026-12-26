@@ -3,22 +3,22 @@
 <div id="home">
 
   <!-- Main jumbotron for a primary marketing message or call to action -->
-  <div id="carousel-home" class="carousel slide jumbotron-slider" data-ride="carousel">
+  <div id="carousel-home" class="carousel slide jumbotron-slider" data-bs-ride="carousel">
 
       <!-- Indicators -->
       <?php if($page->index()->filterBy('intendedTemplate', 'homeslider')->visible()->count() > 1){ ?>
-        <ol class="carousel-indicators">
+        <div class="carousel-indicators">
 
           <?php $index = 0; ?>
           <?php foreach($page->index()->filterBy('intendedTemplate', 'homeslider')->visible()->sortBy('sort', 'desc') as $slider): ?>
 
-            <li data-target="#carousel-home" data-slide-to="<?php echo $index ?>" class="<?php if($index == 0){ echo 'active'; } ?>"></li>
+            <button type="button" data-bs-target="#carousel-home" data-bs-slide-to="<?php echo $index ?>" class="<?php if($index == 0){ echo 'active'; } ?>" aria-label="Bild <?= $index + 1 ?>"></button>
 
             <?php $index++ ?>
 
           <?php endforeach ?>
 
-        </ol>
+        </div>
       <?php } ?>
 
       <!-- Wrapper for slides -->
@@ -27,7 +27,7 @@
         <?php $index = 0; ?>
         <?php foreach($page->index()->filterBy('intendedTemplate', 'homeslider')->visible()->sortBy('sort', 'desc') as $slider): ?>
 
-          <div class="item <?php if($index == 0){ echo 'active'; } ?>">
+          <div class="carousel-item <?php if($index == 0){ echo 'active'; } ?>">
             <div class="jumbotron" style="background-image: url(<?php echo $slider->image()->url(); ?>);">
               <div class="page-header">
                 <div class="container">
@@ -35,8 +35,8 @@
                   <div class="label" style="text-align: center;">
                     <h1 style="color: <?php if($slider->textcolor() == ""){echo "white";} else { echo $slider->textcolor(); } ?>;"><?php echo $slider->title() ?></h1>
                     <div>
-                      <button type="button" class="btn btn-secondary btn-more btn-slider" style="<?= $slider->showlink1() == '1' ? '' : 'display: none;' ?><?php if($slider->textcolor() == ""){} else { echo "border-color: " . $slider->textcolor() . ";" . " color: " . $slider->textcolor() . "; margin-right: 10px;"; } ?>;" onclick="<?= "location.href='" . $slider->link1() . "'" ?>"><?= $slider->linktext1() ?></button>
-                      <button type="button" class="btn btn-secondary btn-more btn-slider" style="<?= $slider->showlink2() == '1' ? '' : 'display: none;' ?><?php if($slider->textcolor() == ""){} else { echo "border-color: " . $slider->textcolor() . ";" . " color: " . $slider->textcolor() . ";"; } ?>;" onclick="<?= "location.href='" . $slider->link2() . "'" ?>"><?= $slider->linktext2() ?></button>
+                      <button type="button" class="btn btn-more btn-slider" style="<?= $slider->showlink1() == '1' ? '' : 'display: none;' ?><?php if($slider->textcolor() == ""){} else { echo "border-color: " . $slider->textcolor() . ";" . " color: " . $slider->textcolor() . "; margin-right: 10px;"; } ?>;" onclick="<?= "location.href='" . $slider->link1() . "'" ?>"><?= $slider->linktext1() ?></button>
+                      <button type="button" class="btn btn-more btn-slider" style="<?= $slider->showlink2() == '1' ? '' : 'display: none;' ?><?php if($slider->textcolor() == ""){} else { echo "border-color: " . $slider->textcolor() . ";" . " color: " . $slider->textcolor() . ";"; } ?>;" onclick="<?= "location.href='" . $slider->link2() . "'" ?>"><?= $slider->linktext2() ?></button>
                     </div>
                   </div>
                 </div>
@@ -59,7 +59,7 @@
   <div id="posts-teaser" class="container container-teaser">
 
     <div class="row">
-      <div class="col-md-12">
+      <div class="col-12">
         <?php echo $page->intro()->kirbytext() ?>
         <br />
       </div>
@@ -69,7 +69,7 @@
 
       <?php if($page->parent()->index()->visible()->filterBy('template', 'post')->filterBy('picsonly', '!=', '1')->count() == 0){ ?>
 
-        <div class="col-sm-12 home">
+        <div class="col-12 home">
           <div class="teaser-image-container">
             Noch keine Beiträge vorhanden. Schau doch später wieder vorbei.
           </div>
@@ -81,7 +81,7 @@
 
       <?php foreach($page->parent()->index()->visible()->filterBy('template', 'post')->sortBy('date', 'desc')->limit(4) as $post): ?>
 
-        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-6 <?= $index >= 3 ? 'hidden-sm hidden-md hidden-lg' : '' ?> home">
+        <div class="col-6 col-md-4 <?= $index >= 3 ? 'd-md-none' : '' ?> home">
           <div class="teaser-image-container">
             <p>
               <img src="<?php echo $post->contentURL() ?>/<?php echo $post->imageteaser() ?>" class="teaser-image" alt="<?php echo $post->title() ?>" title="<?php echo $post->title() ?>" />
@@ -114,8 +114,8 @@
     </div>
 
     <div class="row">
-      <div class="col-sm-12" style="text-align: center;">
-        <button type="button" class="btn btn-secondary btn-more" onclick="location.href='/posts'"><?php echo $page->textbuttonposts() ?></button>
+      <div class="col-12" style="text-align: center;">
+        <button type="button" class="btn btn-more" onclick="location.href='/posts'"><?php echo $page->textbuttonposts() ?></button>
       </div>
     </div>
 
@@ -126,28 +126,28 @@
 
 
   <!-- Gallery Teaser >= screen-sm -->
-  <div id="home-gallery-teaser-big" class="container home-gallery-teaser hidden-xs">
+  <div id="home-gallery-teaser-big" class="container home-gallery-teaser d-none d-md-block">
 
     <div class="row clearfix">
 
-      <div class="col-sm-12">
+      <div class="col-12">
         <div class="text-box">
           <h1>Galerie</h1>
           <p><?php echo $page->introgallery() ?></p>
         </div>
       </div>
-      <div class="col-xs-3 gallery-col-1">
+      <div class="col-3 gallery-col-1">
         <img src="<?php echo $galleryTeasers[0] ?>" />
       </div>
-      <div class="col-xs-3 gallery-col-2">
+      <div class="col-3 gallery-col-2">
         <img src="<?php echo $galleryTeasers[1] ?>" />
         <img src="<?php echo $galleryTeasers[2] ?>" class="second-entry" />
       </div>
-      <div class="col-xs-3">
+      <div class="col-3">
         <img src="<?php echo $galleryTeasers[3] ?>" />
         <img src="<?php echo $galleryTeasers[4] ?>" class="second-entry" />
         <div id="button-container">
-          <button type="button" class="btn btn-secondary btn-more" onclick="location.href='/gallery?continents=<?= implode(",", $continents) ?>&countries=<?= implode(",", $countries) ?>'"><?php echo $page->textbuttongallery() ?></button>
+          <button type="button" class="btn btn-more" onclick="location.href='/gallery?continents=<?= implode(",", $continents) ?>&countries=<?= implode(",", $countries) ?>'"><?php echo $page->textbuttongallery() ?></button>
           <div id="arrow">
             <img src="/Frontend/img/arrow_gallery_teaser.png" />
             <div id="click-teaser">
@@ -157,7 +157,7 @@
 
         </div>
       </div>
-      <div class="col-xs-3 gallery-col-4">
+      <div class="col-3 gallery-col-4">
         <img src="<?php echo $galleryTeasers[5] ?>" />
       </div>
 
@@ -169,8 +169,8 @@
 
   <div class="container">
     <div class="row">
-      <div class="col-sm-12 hidden-sm hidden-md hidden-lg" style="margin-bottom: 40px;">
-        <h1>Galerie</h2>
+      <div class="col-12 d-md-none" style="margin-bottom: 40px;">
+        <h1>Galerie</h1>
         <p><?php echo $page->introgallery() ?></p>
       </div>
     </div>
@@ -178,35 +178,35 @@
   
 
   <!-- Gallery Teaser < screen-sm -->
-  <div id="home-gallery-teaser-small" class="home-gallery-teaser hidden-sm hidden-md hidden-lg">
+  <div id="home-gallery-teaser-small" class="home-gallery-teaser d-md-none">
 
-    </style>
+
 
     <div id="centered-container">
 
-      <div id="centered-content">
+      <div id="centered-content" class="d-flex">
 
-        <div class="col-xs-3 gallery-col gallery-col-1">
+        <div class="col-3 gallery-col gallery-col-1">
           <img src="<?php echo $galleryTeasers[0] ?>" />
         </div>
-        <div class="col-xs-3 gallery-col gallery-col-2">
+        <div class="col-3 gallery-col gallery-col-2">
           <img src="<?php echo $galleryTeasers[1] ?>" />
           <img src="<?php echo $galleryTeasers[2] ?>" class="second-entry" />
         </div>
-        <div class="col-xs-3 gallery-col">
+        <div class="col-3 gallery-col">
           <img src="<?php echo $galleryTeasers[3] ?>" />
           <img src="<?php echo $galleryTeasers[4] ?>" class="second-entry" />
         </div>
-        <div class="col-xs-3 gallery-col gallery-col-4">
+        <div class="col-3 gallery-col gallery-col-4">
           <img src="<?php echo $galleryTeasers[5] ?>" />
         </div>
 
       </div>
     </div>
 
-    <div class="col-sm-12" style="text-align: center;">
+    <div class="col-12" style="text-align: center;">
       <div id="button-container">
-        <button type="button" class="btn btn-secondary btn-more" onclick="location.href='/gallery?continents=<?= implode(",", $continents) ?>&countries=<?= implode(",", $countries) ?>'"><?php echo $page->textbuttongallery() ?></button>
+        <button type="button" class="btn btn-more" onclick="location.href='/gallery?continents=<?= implode(",", $continents) ?>&countries=<?= implode(",", $countries) ?>'"><?php echo $page->textbuttongallery() ?></button>
         <div id="arrow">
           <img src="/Frontend/img/arrow_gallery_teaser.png" />
           <div id="click-teaser">
@@ -223,18 +223,18 @@
   <div id="home-about-us" class="container container-teaser">
 
     <div class="row">
-      <div class="col-sm-12">
+      <div class="col-12">
         <h1>Über Beyond Horizon</h1>
       </div>
     </div>
 
     <div class="row desktop">
-      <div class="col-sm-12 container">
+      <div class="col-12 container">
         <span class="part part-left">
           <span>
             <?= $page->aboutustext() ?>
           </span>
-          <button type="button" class="btn btn-secondary btn-more" onclick="location.href='/about'"><?= $page->aboutusbutton() ?></button>
+          <button type="button" class="btn btn-more" onclick="location.href='/about'"><?= $page->aboutusbutton() ?></button>
         </span>
         <span class="part part-right" >
           <div class="content" style="background-image: url(<?= $page->contentURL() . '/' . $page->aboutuspic() ?>);">
@@ -244,15 +244,15 @@
     </div>
 
     <div class="row mobile">
-      <div class="col-sm-12 part-text-mobile">
+      <div class="col-12 part-text-mobile">
           <?= $page->aboutustext() ?>
       </div>
-      <div class="col-sm-12 part-picture-mobile">
+      <div class="col-12 part-picture-mobile">
         <div class="content" style="background-image: url(<?= $page->contentURL() . '/' . $page->aboutuspic() ?>);">
         </div>
       </div>
-      <div class="col-sm-12 part-button-mobile">
-        <button type="button" class="btn btn-secondary btn-more" onclick="location.href='/about'"><?= $page->aboutusbutton() ?></button>
+      <div class="col-12 part-button-mobile">
+        <button type="button" class="btn btn-more" onclick="location.href='/about'"><?= $page->aboutusbutton() ?></button>
       </div>
     </div>
 
@@ -263,21 +263,21 @@
   <!-- FORM -->
   <div class="container container-teaser">
     <div class="row">
-      <div class="col-sm-12">
+      <div class="col-12">
         <h1>Newsletter</h1>
       </div>
     </div>
 
     <?php if(!isset($success)): ?>
     <div class="row">
-      <div class="col-sm-12">
+      <div class="col-12">
         <span><?= $page->textnewsletter() ?></span>
       </div>
     </div>
     <?php endif ?>
 
     <div class="row">
-      <div class="col-sm-12">
+      <div class="col-12">
         <?php
         // if the form was successfully submitted and the page created, show the success message
         if(isset($success)): ?>

@@ -1,0 +1,69 @@
+@use "variables" as *;
+
+h1, h2, h3 { margin: 20px 0 10px; }
+h4 { font-size: 18px; margin: 10px 0; }
+.row > * { position: relative; }
+.btn { white-space: nowrap; }
+
+.navbar {
+  padding: 0;
+  background: #222;
+  border-bottom: 1px solid #080808;
+
+  .navbar-brand {
+    height: $header-height-mobile;
+    padding: 15px 0;
+    img { display: block; width: 125px; }
+  }
+
+  .navbar-toggler {
+    padding: 5px 10px;
+    color: #fff;
+    font-size: 14px;
+    border-color: #333;
+  }
+
+  .navbar-nav {
+    font-size: .95em;
+    font-weight: bold;
+    text-transform: uppercase;
+    --bs-navbar-nav-link-padding-x: 15px;
+    --bs-nav-link-color: #9d9d9d;
+    --bs-nav-link-hover-color: #01b195;
+    --bs-navbar-active-color: #01b195;
+  }
+
+  @media (min-width: $md) {
+    .navbar-brand {
+      height: $header-height;
+      padding-top: 10px;
+      img { width: 250px; margin-top: 30px; }
+    }
+    .navbar-nav { margin-right: -15px; }
+    .nav-link { line-height: $header-height; height: $header-height; padding-top: 5px; }
+  }
+
+  @media (min-width: $md) and (max-width: $md-max) {
+    .navbar-brand img { width: 175px; margin-top: 38px; }
+  }
+}
+
+.jumbotron {
+  padding-top: 30px;
+  margin-bottom: 30px;
+  .page-header { margin: 40px 0 20px; padding-bottom: 9px; }
+  .container { display: flow-root; }
+  .label { display: block; padding-top: 20px; color: white; line-height: 1; font-size: 75%; }
+  @media (min-width: $md) {
+    padding-top: 48px;
+    h1 { font-size: 63px; }
+  }
+}
+
+.scrollToTop.show { display: block; }
+#newsletter-registration {
+  label { padding: 0; margin-bottom: 5px; font-weight: bold; }
+  button { width: auto; margin-left: auto; }
+}
+
+:focus-visible { outline: 2px solid #01b195 !important; outline-offset: 2px; }
