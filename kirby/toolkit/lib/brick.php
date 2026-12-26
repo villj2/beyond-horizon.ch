@@ -149,7 +149,7 @@ class Brick {
   }
 
   public function text($text = null) {
-    if(is_null($text)) return trim(strip_tags($this->html));
+    if(is_null($text)) return trim(strip_tags($this->html ?? ''));
     $this->html = html($text, false);
     return $this;
   }

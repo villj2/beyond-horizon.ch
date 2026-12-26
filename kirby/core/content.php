@@ -25,7 +25,7 @@ abstract class ContentAbstract {
 
     $this->page = $page;
     $this->root = $root;
-    $this->name = pathinfo($root, PATHINFO_FILENAME);
+    $this->name = pathinfo($root ?? '', PATHINFO_FILENAME);
 
     // stop at invalid files
     if(empty($this->root) or !is_file($this->root) or !is_readable($this->root)) return;

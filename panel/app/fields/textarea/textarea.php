@@ -45,7 +45,7 @@ class TextareaField extends TextField {
 
   public function result() {
     // Convert all line-endings to UNIX format
-    return str_replace(array("\r\n", "\r"), "\n", parent::result());
+    return str_replace(array("\r\n", "\r"), "\n", parent::result() ?? '');
   }
 
   public function element() {

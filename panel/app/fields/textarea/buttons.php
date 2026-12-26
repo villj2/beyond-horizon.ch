@@ -4,7 +4,7 @@ class Buttons {
 
   static public $setup = array();
 
-  public $texarea = null;
+  public $textarea = null;
   public $buttons = array();
 
   public function __construct($textarea, $buttons = array()) {
@@ -42,8 +42,8 @@ class Buttons {
         'title'                => @$button['label'] . ' (' . @$button['shortcut'] . ')',
         'class'                => 'btn',
         'data-editor-shortcut' => @$button['shortcut'],
-        'data-tpl'             => @$button['template'],
-        'data-text'            => @$button['text'],
+        'data-tpl'             => $button['template'] ?? null,
+        'data-text'            => $button['text'] ?? null,
         'data-action'          => $action
       ));
 

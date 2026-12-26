@@ -65,6 +65,7 @@ v::$validators = array(
     return v::min($value, $min) && v::max($value, $max);
   },
   'date' => function($value) {
+    if($value === null) return false;
     $time = strtotime($value);
     if(!is_int($time)) return false;
 

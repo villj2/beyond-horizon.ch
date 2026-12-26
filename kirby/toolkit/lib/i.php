@@ -50,7 +50,7 @@ class I implements Iterator {
   /** 
    * Moves the cusor to the first element of the array
    */
-  public function rewind() {
+  public function rewind(): void {
     reset($this->data);
   }
 
@@ -59,7 +59,7 @@ class I implements Iterator {
    * 
    * @return mixed
    */
-  public function current() {
+  public function current(): mixed {
     return current($this->data);
   }
 
@@ -68,7 +68,7 @@ class I implements Iterator {
    * 
    * @return string
    */
-  public function key() {
+  public function key(): mixed {
     return key($this->data);
   }
 
@@ -84,12 +84,9 @@ class I implements Iterator {
 
   /** 
    * Moves the cursor to the next element in the array
-   * and returns it
-   * 
-   * @return mixed
    */
-  public function next() {
-    return next($this->data);
+  public function next(): void {
+    next($this->data);
   }
 
   /** 
@@ -98,8 +95,8 @@ class I implements Iterator {
    * 
    * @return boolean
    */
-  public function valid() {
-    return $this->current() !== false;
+  public function valid(): bool {
+    return $this->key() !== null;
   }
 
 }

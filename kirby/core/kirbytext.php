@@ -37,7 +37,7 @@ abstract class KirbytextAbstract {
 
     if(!$this->field) return '';
 
-    $text = $this->field->value;
+    $text = $this->field->value ?? '';
 
     // pre filters
     foreach(static::$pre as $filter) {

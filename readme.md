@@ -41,7 +41,27 @@ copied to your server correctly**
 
 ### Requirements
 
-Kirby runs on PHP 5.4+, Apache or Nginx.
+This project targets PHP 8.3 with mbstring, GD and fileinfo. The bundled
+Kirby CMS and Panel 2.3.1 contain local compatibility changes. Replacing
+either directory with a stock release will overwrite those changes.
+
+Run `git lfs pull` after cloning to fetch the photos. On Apache, enable
+mod_rewrite and allow the project's .htaccess rules.
+
+Run `php tests/render.php` from the repository root with PHP 8.3 CLI.
+The test renders public pages, all travel posts, a missing page and the
+Panel login form in separate processes. Kirby needs readable content
+and a writable site/accounts directory for the login form. The test
+doesn't sign in or submit forms.
+
+Run `php tests/panel.php` to render the Journey editor through the Panel
+router in HTML and AJAX modes, then check all page editors and other admin
+views. This CLI test uses a temporary account fixture and regenerates
+thumbnails in a temporary directory. It needs a writable local checkout
+because the Panel hides forms for read-only pages.
+
+Run `php tests/panel.php save` to check validation, saving and reloading
+on a temporary copy of Journey. Neither test requires a login.
 
 ### Download
 

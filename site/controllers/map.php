@@ -9,6 +9,7 @@ return function($site, $pages, $page) {
 	    public $lng;
 	    public $url;
 	    public $date;
+	    public $twolines;
 	}
 
 	$pinArray = array();

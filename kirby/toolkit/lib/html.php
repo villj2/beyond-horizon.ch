@@ -101,6 +101,7 @@ class Html {
    * @return string  The html string
    */
   public static function encode($string, $keepTags = true) {
+    $string ??= '';
     if($keepTags) {
       return stripslashes(implode('', preg_replace_callback('/^([^<].+[^>])$/', function($match) {
         return htmlentities($match[1], ENT_COMPAT, 'utf-8');

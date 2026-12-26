@@ -27,14 +27,14 @@
 
         	<?php 
             echo $page->text()->kirbytext();
-            $subpage = $page->children()->find('gallery');
+            $gallery = $page->children()->filterBy('intendedTemplate', 'postgallery');
           ?>
 
           <div class="grid" style="position: relative; height: 1758.13px;">
             <div class="grid-sizer"></div>
             <div class="gutter-sizer"></div>
 
-            <?php foreach($subpage->images()->sortBy('sort', 'asc') as $image): ?>
+            <?php foreach($gallery->images()->sortBy('sort', 'asc') as $image): ?>
 
               <?php if (!strpos($image->filename(), 'preview')): ?>
 

@@ -50,16 +50,6 @@ class SimpleImage {
     }
 
     /**
-     * Destroy image resource
-     *
-     */
-    public function __destruct() {
-        if( get_resource_type($this->image) === 'gd' ) {
-            imagedestroy($this->image);
-        }
-    }
-
-    /**
      * Adaptive resize
      *
      * This function has been deprecated and will be removed in an upcoming release. Please
@@ -803,6 +793,10 @@ class SimpleImage {
      *
      */
     public function resize($width, $height) {
+
+        // GD requires integer pixels, including for proportional resizes.
+        $width = max(1, (int)$width);
+        $height = max(1, (int)$height);
 
         // Generate new GD image
         $new = imagecreatetruecolor($width, $height);

@@ -422,6 +422,7 @@ class Str {
    * @return string
    */
   public static function length($str) {
+    if($str === null) return 0;
     return MB ? mb_strlen($str, 'UTF-8') : strlen($str);
   }
 
@@ -471,7 +472,7 @@ class Str {
     $separator = $separator ?: static::$defaults['slug']['separator'];
     $allowed   = $allowed   ?: static::$defaults['slug']['allowed'];
 
-    $string = trim($string);
+    $string = trim($string ?? '');
     $string = static::lower($string);
     $string = static::ascii($string);
 
@@ -503,7 +504,7 @@ class Str {
 
     if(is_array($string)) return $string;
 
-    $string = trim($string, $separator);
+    $string = trim($string ?? '', $separator);
     $parts  = explode($separator, $string);
     $out    = array();
 
@@ -580,14 +581,13 @@ class Str {
   }
 
   /**
-   * A better way to strip slashes
+   * Legacy compatibility method. PHP 8 never adds magic quotes.
    *
    * @param  string  $string
    * @return string
    */
   public static function stripslashes($string) {
-    if(is_array($string)) return $string;
-    return get_magic_quotes_gpc() ? stripslashes($string) : $string;
+    return $string;
   }
 
   /**

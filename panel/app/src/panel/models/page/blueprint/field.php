@@ -18,7 +18,7 @@ class Field extends Obj {
   public $required  = false;
   public $translate = true;
 
-  public function __construct($params = array(), $model) {
+  public function __construct($params, $model) {
 
     if(!empty($params['extends'])) {
       $params = $this->_extend($params);
@@ -79,7 +79,7 @@ class Field extends Obj {
       return 'true';
     } else if($default === false) {
       return 'false';
-    } else if(empty($default) and strlen($default) == 0) {
+    } else if($default === null || $default === '') {
       return '';
     } else if(is_string($default)) {
       return $default;

@@ -11,6 +11,8 @@
  */
 abstract class SiteAbstract extends Page {
 
+  public $url;
+
   // the current page
   public $page = null;
 

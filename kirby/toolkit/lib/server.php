@@ -41,6 +41,8 @@ class Server {
 
   public static function sanitize($key, $value) {
 
+    if($value === null) return null;
+
     switch($key) {
       case 'SERVER_ADDR':
       case 'SERVER_NAME':

@@ -269,15 +269,15 @@ class Collection extends I {
 
     $args       = func_get_args();
     $operator   = '==';
-    $field      = @$args[0];
-    $value      = @$args[1];
-    $split      = @$args[2];
+    $field      = $args[0] ?? null;
+    $value      = $args[1] ?? null;
+    $split      = $args[2] ?? null;
     $collection = clone $this;
 
     if(is_string($value) && array_key_exists($value, static::$filters)) {
       $operator = $value;
-      $value    = @$args[2];
-      $split    = @$args[3];
+      $value    = $args[2] ?? null;
+      $split    = $args[3] ?? null;
     }
 
     if(is_object($value)) {

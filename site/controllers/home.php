@@ -66,6 +66,8 @@ return function($site, $pages, $page) {
   }
 
   $alert = null;
+  $data = [];
+  $success = null;
 
   if(r::is('post') && get('register'))
   {
@@ -121,5 +123,5 @@ return function($site, $pages, $page) {
     }
   }
 
-	return compact('filterString', 'lastLocations', 'galleryTeasers', 'alert', 'data', 'success', 'continents', 'countries');
+	return compact('lastLocations', 'galleryTeasers', 'alert', 'data', 'success', 'continents', 'countries');
 };

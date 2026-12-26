@@ -7,7 +7,7 @@ use Str;
 
 class Fields extends Collection {
 
-  public function __construct($fields = array(), $model) {
+  public function __construct($fields, $model) {
 
     if(empty($fields) or !is_array($fields)) $fields = array();
 

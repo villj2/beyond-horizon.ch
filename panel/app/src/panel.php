@@ -48,6 +48,7 @@ class Panel {
   public $site;
   public $path;
   public $roots;
+  public $urls;
   public $routes = array();
   public $router = null;
   public $route  = null;

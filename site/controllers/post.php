@@ -20,8 +20,8 @@ return function($site, $pages, $page) {
 
 	$currentUID = page()->uid();
 	$found = false;
-	$older;
-	$newer;
+	$older = null;
+	$newer = null;
 	foreach($posts as $p)
 	{
 		if($found)

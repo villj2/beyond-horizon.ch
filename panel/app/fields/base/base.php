@@ -1,5 +1,7 @@
 <?php
 
+// Field plugins and blueprints supply their own options at runtime.
+#[AllowDynamicProperties]
 class BaseField {
 
   static public $assets = array('js' => array(), 'css' => array());
