@@ -11136,13 +11136,7 @@ h1, h2, h3, h4 {
   color: white;
 }
 .btn-more.btn-post-sibling {
-  margin: 20px 10px 30px;
-}
-@media (max-width: 767px) {
-  .btn-more.btn-post-sibling {
-    margin-left: 7px;
-    margin-right: 7px;
-  }
+  margin: 10px 0 30px;
 }
 
 .btn:focus, .btn:active {
@@ -12087,6 +12081,25 @@ time.icon:hover, time.icon:focus {
 
 .gutter-sizer {
   width: 10px;
+}
+
+.blog-entry .grid {
+  --post-gap: 10px;
+  margin-bottom: 20px;
+}
+.blog-entry .grid .grid-item img {
+  margin-bottom: var(--post-gap);
+}
+.blog-entry .grid .gutter-sizer {
+  width: var(--post-gap);
+}
+.blog-entry .grid .grid-sizer, .blog-entry .grid .grid-item {
+  width: calc((100% - var(--post-gap)) / 2);
+}
+@media (min-width: 992px) {
+  .blog-entry .grid .grid-sizer, .blog-entry .grid .grid-item {
+    width: calc((100% - 2 * var(--post-gap)) / 3);
+  }
 }
 
 .grid-item {

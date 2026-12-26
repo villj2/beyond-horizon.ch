@@ -106,6 +106,24 @@
 
 .gutter-sizer { width: 10px; }
 
+// Post photos share the text column's full width, including Masonry gutters.
+.blog-entry .grid {
+    --post-gap: 10px;
+    margin-bottom: 20px;
+
+    .grid-item img { margin-bottom: var(--post-gap); }
+
+    .gutter-sizer { width: var(--post-gap); }
+
+    .grid-sizer, .grid-item {
+        width: calc((100% - var(--post-gap)) / 2);
+
+        @media (min-width: $lg) {
+            width: calc((100% - 2 * var(--post-gap)) / 3);
+        }
+    }
+}
+
 .grid-item {
     float: left;
     /*margin-bottom: 10px;*/

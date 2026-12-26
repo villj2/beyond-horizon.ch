@@ -37,8 +37,6 @@
             <?php snippet('gallery-images', ['gallery' => $gallery]) ?>
           </div>
 
-        <br />
-        
         </div>
         <div class="col-lg-3">
           <img class="blog-map d-none d-lg-block" alt="Karte" title="Karte" src="<?php echo $page->contentURL() ?>/<?php echo $page->imagemap() ?>" />
